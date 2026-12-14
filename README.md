@@ -1,102 +1,64 @@
+<div align="center">
 
-# Web Scraping Script Documentation
+# 🔎 Finology Scraper
 
-## Overview
-This Python script performs web scraping to extract financial data from web pages and saves the results in a CSV file. The script uses various libraries for HTTP requests, HTML parsing, and data cleaning.
+**A Python scraper that extracts financial data from web pages and saves it as a structured CSV.**
 
-## Features
-- Fetches web pages using random user agents for improved anonymity.
-- Extracts key financial metrics such as company name, sector, market capitalization, P/E ratio, and more.
-- Handles errors gracefully and skips problematic URLs.
-- Displays progress using a terminal-based progress bar (`tqdm`).
-- Saves results in a CSV file with structured data.
+<br/>
 
-## Prerequisites
-To use this script, you need the following:
-- Python 3.6 or later.
-- Required Python libraries:
-  - `requests`
-  - `beautifulsoup4`
-  - `csv`
-  - `tqdm`
-  - `random`
+<img src="https://img.shields.io/badge/Python-1e293b?style=for-the-badge&logo=python&logoColor=38bdf8" alt="Python" />
+<img src="https://img.shields.io/badge/License-MIT-1e293b?style=for-the-badge&logoColor=22c55e" alt="MIT" />
 
-Install the libraries using:
+</div>
+
+---
+
+## ✨ Features
+
+- Fetches pages using random user agents for improved anonymity
+- Extracts key metrics: company name, sector, market cap, P/E ratio and more
+- Handles errors gracefully and skips problematic URLs
+- Terminal progress bar via `tqdm`
+- Saves structured results to CSV
+
+---
+
+## 🚀 Usage
+
 ```bash
 pip install requests beautifulsoup4 tqdm
+python main.py
 ```
 
-## Files
-1. **`urls.txt`**  
-   A text file containing the list of URLs to scrape. Each URL should be on a new line.
+**Files**
+- `urls.txt` — one URL to scrape per line
+- `scraped_results.csv` — the structured output
+- `OnlyForCompanyName.py` — helper to extract company names
 
-2. **`scraped_results.csv`**  
-   The output file where the scraped data will be saved.
+---
 
-## How to Use
-1. **Prepare the URL File:**  
-   Create a file named `urls.txt` and list the URLs you want to scrape, one per line.
+## 🛠️ Tech stack
 
-2. **Run the Script:**  
-   Execute the script in a terminal:
-   ```bash
-   python main.py
-   ```
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python&theme=dark" alt="Stack" />
+</p>
 
-3. **View the Results:**  
-   The scraped data will be saved in a file named `scraped_results.csv`.
+---
 
-## Key Components
-### 1. Fetching Web Pages
-The script fetches pages using the `fetch_page` function. It randomly selects a user agent from a predefined list to mimic browser behavior:
-```python
-headers = {
-    "User-Agent": random.choice(user_agents),
-    "Accept-Language": "en-US,en;q=0.5"
-}
-response = requests.get(url, headers=headers)
-```
+## 📄 License
 
-### 2. Data Extraction
-The `extract_data` function parses the HTML content using `BeautifulSoup` to extract specific data points, such as:
-- Company Name
-- Sector
-- Last Traded Price (LTP)
-- P/E Ratio
-- Market Cap
-- And more...
+Released under the [MIT License](LICENSE).
+---
 
-Example:
-```python
-company_name = soup.find('span', {'id': 'mainContent_ltrlCompName'}).get_text(strip=True)
-```
+<div align="center">
 
-### 3. Data Cleaning
-The script includes a utility function `clean_text` to remove unwanted characters (e.g., `₹`) and format the text.
+<sub>Built by <b>Bhikan Deshmukh</b> — AI agents · e-commerce automation · dashboards · apps</sub>
 
-### 4. Progress Tracking
-The script uses `tqdm` to display a progress bar, making it easier to track scraping progress:
-```python
-for url in tqdm(urls, desc="Scraping URLs", unit="url", ncols=100):
-```
+<br/><br/>
 
-### 5. Saving Results
-The `save_results` function writes the extracted data to a CSV file with structured headers.
+<a href="mailto:thebhikandeshmukh@gmail.com"><img src="https://img.shields.io/badge/Email-1e293b?style=for-the-badge&logo=gmail&logoColor=38bdf8" alt="Email" /></a>
+<a href="https://www.linkedin.com/in/bhikanbeshmukh/"><img src="https://img.shields.io/badge/LinkedIn-1e293b?style=for-the-badge&logo=linkedin&logoColor=38bdf8" alt="LinkedIn" /></a>
+<a href="https://t.me/bhikan_deshmukh"><img src="https://img.shields.io/badge/Telegram-1e293b?style=for-the-badge&logo=telegram&logoColor=38bdf8" alt="Telegram" /></a>
+<a href="https://github.com/bhikandeshmukh"><img src="https://img.shields.io/badge/GitHub-1e293b?style=for-the-badge&logo=github&logoColor=38bdf8" alt="GitHub" /></a>
 
-## Error Handling
-- If a URL fetch fails, the script logs the error and continues with the next URL.
-- Extracted fields default to "N/A" if data is missing or inaccessible.
-
-## Example Output
-**Sample `scraped_results.csv`:**
-| URL                | Company Name | Sector   | LTP  | P/E Ratio | Market Cap (Cr) | ... |
-|--------------------|--------------|----------|------|-----------|-----------------|-----|
-| example.com/stock1 | ABC Ltd.     | Finance  | 1234 | 20.5      | 5000            | ... |
-| example.com/stock2 | XYZ Ltd.     | Pharma   | 5678 | 30.1      | 10000           | ... |
-
-## Notes
-- Ensure the URLs provided in `urls.txt` are accessible and formatted correctly.
-- Modify the HTML selectors in `extract_data` if the structure of the target web pages changes.
-
-## Conclusion
-This script provides a flexible and efficient way to scrape financial data from multiple URLs. Customize it further to suit your specific requirements!
+</div>
